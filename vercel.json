@@ -1,0 +1,31 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node deployment/maintenance/build.cjs",
+  "routes": [
+    {
+      "src": "^/images/under-construction\\.jpg$",
+      "dest": "/images/under-construction.jpg",
+      "headers": { "Cache-Control": "no-store" }
+    },
+    {
+      "src": "^/robots\\.txt$",
+      "dest": "/robots.txt",
+      "headers": { "Cache-Control": "no-store" }
+    },
+    {
+      "src": "^/.*$",
+      "dest": "/index.html",
+      "status": 503,
+      "headers": {
+        "Cache-Control": "no-store",
+        "X-Robots-Tag": "noindex, nofollow",
+        "Retry-After": "86400",
+        "Content-Security-Policy": "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'",
+        "X-Content-Type-Options": "nosniff"
+      }
+    }
+  ],
+  "outputDirectory": "deployment/maintenance/output"
+}
