@@ -178,7 +178,7 @@ test("house catalogs, search results and evidence references use canonical inter
   assert.ok(publicRecord.relationships.length);
   for (const relation of publicRecord.relationships) {
     assert.match(relation.href, /^\/fragrances(?:\/|\?q=)/);
-    assert.match(relation.source, /^https?:\/\//);
+    assert.equal(relation.source, null);
     if (!relation.href.includes("?")) {
       const reference = readCanonicalFragrance(decodeURIComponent(relation.href.split("/").pop()!))!;
       assert.ok(reference);

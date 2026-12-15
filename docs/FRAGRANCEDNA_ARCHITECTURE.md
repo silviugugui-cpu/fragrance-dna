@@ -443,8 +443,10 @@ non-finite and out-of-range scores are not fabricated. Cutoff ties qualify.
 The current 8,768-score snapshot has cutoff 77.36 and 2,896 qualifying perfumes.
 Each distinct perfume counts once for every attributed co-creator with a source.
 Profiles show both top-tier and evaluated counts, and all qualifying Signature
-Works with attribution links. Biography and attribution Sources are now public.
-Raw scores remain internal, including in house-page serialized props.
+Works with named perfumer credits. In the published catalog snapshots, source
+URLs were removed; a null reference does not remove an existing creator credit
+or a catalog relationship. Brand navigation, media URLs and license notices are
+separate. Raw scores remain internal, including in house-page serialized props.
 
 Among the 15 featured people, rank sorts by qualifying count, then qualifying
 share of evaluated creations. Exact ties share a competition rank; filtering

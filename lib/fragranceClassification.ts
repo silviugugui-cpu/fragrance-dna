@@ -2,7 +2,7 @@ export interface FragranceRelationship {
   type: "inspired_by" | "clone_of" | "resembles";
   referenceBrand: string;
   referencePerfume: string;
-  source: string;
+  source: string | null;
   confidence: number;
 }
 
@@ -14,7 +14,7 @@ export function fragranceRelationships(value: unknown): FragranceRelationship[] 
     return ["inspired_by", "clone_of", "resembles"].includes(String(item.type))
       && typeof item.referenceBrand === "string" && item.referenceBrand.trim().length > 0
       && typeof item.referencePerfume === "string" && item.referencePerfume.trim().length > 0
-      && typeof item.source === "string" && /^https?:\/\//.test(item.source)
+      && (item.source === null || (typeof item.source === "string" && /^https?:\/\//.test(item.source)))
       && typeof item.confidence === "number" && item.confidence > 0 && item.confidence <= 1;
   }).map((row) => ({
     type: row.type, referenceBrand: row.referenceBrand, referencePerfume: row.referencePerfume,
@@ -37,7 +37,9 @@ export const INSPIRATION_SQL = `EXISTS (
   AND json_extract(relation.value, '$.type') IN ('inspired_by', 'clone_of')
   AND length(trim(json_extract(relation.value, '$.referenceBrand'))) > 0
   AND length(trim(json_extract(relation.value, '$.referencePerfume'))) > 0
-  AND (json_extract(relation.value, '$.source') LIKE 'https://%' OR json_extract(relation.value, '$.source') LIKE 'http://%')
+  AND (json_type(relation.value, '$.source') = 'null'
+    OR json_extract(relation.value, '$.source') LIKE 'https://%'
+    OR json_extract(relation.value, '$.source') LIKE 'http://%')
   AND json_type(relation.value, '$.confidence') IN ('integer', 'real')
   AND json_extract(relation.value, '$.confidence') > 0
   AND json_extract(relation.value, '$.confidence') <= 1

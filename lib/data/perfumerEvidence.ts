@@ -1,7 +1,7 @@
 export interface CreatorCredit {
   name: string;
   role: "perfumer";
-  source: string;
+  source: string | null;
 }
 
 export interface PerfumerCreationEvidence {
@@ -51,7 +51,8 @@ export function calculatePerfumerStatistics(people: Array<{ slug: string; name: 
   const cutoff = percentile67(evaluated.map((row) => row.score));
   const statistics = people.map((person) => {
     const attributed = evaluated.filter((row) => row.credits.some((credit) =>
-      normalizeCreator(credit.name) === normalizeCreator(person.name) && credit.role === "perfumer" && /^https?:\/\//.test(credit.source)));
+      normalizeCreator(credit.name) === normalizeCreator(person.name) && credit.role === "perfumer"
+      && (credit.source === null || /^https?:\/\//.test(credit.source))));
     const top = attributed.filter((row) => cutoff !== null && row.score >= cutoff).sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
     return {
       slug: person.slug,
