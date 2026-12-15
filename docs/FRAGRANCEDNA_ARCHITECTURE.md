@@ -39,6 +39,9 @@ automatically, verify its integrity, and preserve existing local edits. Vercel
 always restores the tracked snapshot before building; runtime file tracing still
 bundles the normal `.sqlite`, not the archive. Packing uses SQLite's consistent
 backup API and is not a second catalog or a data migration.
+Packing and restoring validate product data and house evidence for external
+provenance URLs. Remove these URLs before packing; asset URLs, official house
+navigation, and license or attribution links are not provenance fields.
 
 Exact display-name aliases for the canonical fragrance houses live in
 `lib/database/brandNames.ts`. Run `npm run db:normalize-brands -- --apply` to
